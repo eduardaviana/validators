@@ -13,17 +13,28 @@ from .hostname import hostname
 from .url import url
 from .utils import validator
 
+_URL_SCHEMES = {
+    "ftp",
+    "ftps",
+    "git",
+    "http",
+    "https",
+    "irc",
+    "rtmp",
+    "rtmps",
+    "rtsp",
+    "sftp",
+    "ssh",
+}
+_SIMPLE_SCHEMES = ("magnet:?", "tel:", "data:", "urn:", "urc:")
+
 
 def _file_url(value: str):
-    if not value.startswith("file:///"):
-        return False
-    return True
+    return value.startswith("file:///")
 
 
 def _ipfs_url(value: str):
-    if not value.startswith("ipfs://"):
-        return False
-    return True
+    return value.startswith("ipfs://")
 
 
 def _telnet_url(value: str):
@@ -47,7 +58,6 @@ def _telnet_url(value: str):
         (Literal[True]): If `value` is a Telnet URI.
         (ValidationError): If `value` is an invalid URI.
     """
-    # urlsplit silently strips tabs and newlines, so reject them up front
     if any(char.isspace() or not char.isprintable() for char in value):
         return False
 
@@ -56,19 +66,33 @@ def _telnet_url(value: str):
     except ValueError:
         return False
 
-    if scheme != "telnet":
-        return False
-    if not netloc:
-        return False
-    if query or fragment:
-        return False
-    if path and path != "/":
+    if scheme != "telnet" or not netloc or query or fragment or path not in ("", "/"):
         return False
 
-    # handling any additional checks user/pass
     if "@" in netloc:
         netloc = netloc.rsplit("@", 1)[1]
     return hostname(netloc, may_have_port=True)
+
+
+def _has_invalid_chars(value: str):
+    return not value or bool(re.search(r"[\x00-\x20\x7f]", value))
+
+
+def _check_scheme_uri(value: str):
+    result = False
+    if any(value.startswith(scheme) for scheme in _URL_SCHEMES):
+        result = url(value)
+    elif value.startswith("mailto:"):
+        result = email(value[len("mailto:") :])
+    elif value.startswith("file:"):
+        result = _file_url(value)
+    elif value.startswith("ipfs:"):
+        result = _ipfs_url(value)
+    elif any(value.startswith(prefix) for prefix in _SIMPLE_SCHEMES):
+        result = True
+    elif value.startswith("telnet:"):
+        result = _telnet_url(value)
+    return result
 
 
 @validator
@@ -89,66 +113,6 @@ def uri(value: str, /):
         (Literal[True]): If `value` is a valid URI.
         (ValidationError): If `value` is an invalid URI.
     """
-    if not value or re.search(r"[\x00-\x20\x7f]", value):
+    if _has_invalid_chars(value):
         return False
-
-    # TODO: work on various validations
-
-    # url
-    if any(
-        # fmt: off
-        value.startswith(item)
-        for item in {
-            "ftp",
-            "ftps",
-            "git",
-            "http",
-            "https",
-            "irc",
-            "rtmp",
-            "rtmps",
-            "rtsp",
-            "sftp",
-            "ssh",
-        }
-        # fmt: on
-    ):
-        return url(value)
-
-    # email
-    if value.startswith("mailto:"):
-        return email(value[len("mailto:") :])
-
-    # file
-    if value.startswith("file:"):
-        return _file_url(value)
-
-    # ipfs
-    if value.startswith("ipfs:"):
-        return _ipfs_url(value)
-
-    # magnet
-    if value.startswith("magnet:?"):
-        return True
-
-    # telephone
-    if value.startswith("tel:"):
-        return True
-
-    # data
-    if value.startswith("data:"):
-        return True
-
-    # urn
-    if value.startswith("urn:"):
-        return True
-
-    # urc
-    if value.startswith("urc:"):
-        return True
-
-    # telnet
-    if value.startswith("telnet:"):
-        return _telnet_url(value)
-
-    return False
+    return _check_scheme_uri(value)
