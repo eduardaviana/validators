@@ -1,0 +1,32 @@
+src/validators/_extremes.py|too-few-public-methods|AbsMax|Too few public methods (1/2)
+src/validators/_extremes.py|too-few-public-methods|AbsMin|Too few public methods (1/2)
+src/validators/cron.py|chained-comparison|_validate_cron_item|Simplify chained comparison between the operands: min_val <= start <= end <= max_val
+src/validators/cron.py|too-many-return-statements|cron|Too many return statements (7/6)
+src/validators/domain.py|stop-iteration-return|_IanaTLD._retrieve|Do not raise StopIteration in generator, use return statement instead
+src/validators/domain.py|too-few-public-methods|_IanaTLD|Too few public methods (1/2)
+src/validators/domain.py|unspecified-encoding|_IanaTLD._retrieve|Using open without explicitly specifying an encoding
+src/validators/email.py|too-many-arguments|email|Too many arguments (6/5)
+src/validators/finance.py|chained-comparison|_cusip_checksum|Simplify chained comparison between the operands: '0' <= c <= '9'
+src/validators/finance.py|chained-comparison|_cusip_checksum|Simplify chained comparison between the operands: 'A' <= c <= 'Z'
+src/validators/finance.py|chained-comparison|_cusip_checksum|Simplify chained comparison between the operands: 'a' <= c <= 'z'
+src/validators/finance.py|chained-comparison|_isin_checksum|Simplify chained comparison between the operands: '0' <= c <= '9' and idx > 1
+src/validators/finance.py|chained-comparison|_isin_checksum|Simplify chained comparison between the operands: 'A' <= c <= 'Z'
+src/validators/finance.py|chained-comparison|_isin_checksum|Simplify chained comparison between the operands: 'a' <= c <= 'z'
+src/validators/finance.py|chained-comparison|sedol|Simplify chained comparison between the operands: '0' <= c <= '9'
+src/validators/finance.py|chained-comparison|sedol|Simplify chained comparison between the operands: 'A' <= c <= 'Z'
+src/validators/finance.py|redefined-outer-name|_cusip_checksum|Redefining name 'cusip' from outer scope (line 66)
+src/validators/hostname.py|too-many-arguments|hostname|Too many arguments (9/5)
+src/validators/i18n/ru.py|consider-using-generator|ru_inn|Consider using a generator instead 'sum(d * w for (d, w) in zip(digits, weight_coefs))'
+src/validators/i18n/ru.py|consider-using-generator|ru_inn|Consider using a generator instead 'sum(d * w for (d, w) in zip(digits, weight_coefs1))'
+src/validators/i18n/ru.py|consider-using-generator|ru_inn|Consider using a generator instead 'sum(d * w for (d, w) in zip(digits, weight_coefs2))'
+src/validators/i18n/ru.py|no-else-return|ru_inn|Unnecessary "elif" after "return", replace only that "elif" with "if"
+src/validators/uri.py|fixme||TODO: work on various validations
+src/validators/uri.py|too-many-return-statements|_telnet_url|Too many return statements (7/6)
+src/validators/uri.py|too-many-return-statements|uri|Too many return statements (12/6)
+src/validators/url.py|too-many-arguments|_validate_netloc|Too many arguments (9/5)
+src/validators/url.py|too-many-arguments|url|Too many arguments (11/5)
+src/validators/url.py|too-many-locals|url|Too many local variables (17/15)
+src/validators/url.py|too-many-positional-arguments|_validate_netloc|Too many positional arguments (9/5)
+src/validators/utils.py|no-else-raise|validator.wrapper|Unnecessary "else" after "raise", remove the "else" and de-indent the code inside it
+src/validators/utils.py|no-else-return|validator.wrapper|Unnecessary "else" after "return", remove the "else" and de-indent the code inside it
+src/validators/uuid.py|duplicate-code||Similar lines in 2 files
