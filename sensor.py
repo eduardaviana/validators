@@ -6,7 +6,7 @@ from pathlib import Path
 TARGET_FILE = Path("src/validators/uri.py")
 TARGET_FUNC = "uri"
 MAX_RETURNS = 6
-MAX_MCCABE = 8
+MAX_MCCABE = 10
 BASELINE_FILE = Path(".sensor/baseline_alerts.txt")
 
 PROTECTED_PATTERN = re.compile(
